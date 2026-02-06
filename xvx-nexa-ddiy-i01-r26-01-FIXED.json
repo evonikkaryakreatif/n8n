@@ -1,0 +1,1254 @@
+{
+  "name": "xvx-nexa-ddiy-i01-r26-01",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "@devlikeapro/n8n-nodes-waha.wahaTrigger",
+      "typeVersion": 202502,
+      "position": [
+        944,
+        800
+      ],
+      "id": "9d73623b-c8c6-4b3e-a662-9c0763c0f1e5",
+      "name": "WAHA Trigger",
+      "webhookId": "6af31102-bf3c-4fb3-8f3b-241758a28a7b"
+    },
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        1504,
+        1040
+      ],
+      "id": "07af294d-7ba8-4fa9-95f9-91397297e7cf",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "tFBvZ0zh1D1rcdEt",
+          "name": "Groq xvx-nexa-ddiy-i01-r26-00"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('WAHA Trigger').first()?.json?.payload?.from || 'sesi_test_1' }}",
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        1680,
+        1040
+      ],
+      "id": "5778b70a-6222-4335-b798-ba9ec1c1358c",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "resource": "Chatting",
+        "operation": "Send Text",
+        "session": "={{ $('WAHA Trigger').first().json.session }}",
+        "chatId": "={{ $('WAHA Trigger').first().json.payload.from }}",
+        "text": "={{ $json.reply_user }}",
+        "requestOptions": {}
+      },
+      "type": "@devlikeapro/n8n-nodes-waha.WAHA",
+      "typeVersion": 202502,
+      "position": [
+        2944,
+        928
+      ],
+      "id": "31b89b4c-f00c-4325-a872-52ad8bc434b8",
+      "name": "Send a text message",
+      "credentials": {
+        "wahaApi": {
+          "id": "sQQBVZcCjQqNzlji",
+          "name": "WAHA xvx-nexa-ddiy-i01-r26-00"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "541a5268-4163-4855-9cb2-e0a6a5dafba6",
+              "leftValue": "={{ $json.output }}",
+              "rightValue": "||IMG||",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        2288,
+        848
+      ],
+      "id": "5a85c7c4-ad21-4ecd-b33a-6cbd4c3d3877",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "resource": "Chatting",
+        "operation": "Send Image",
+        "session": "={{ $('WAHA Trigger').first().json.session }}",
+        "chatId": "={{ $('WAHA Trigger').first().json.payload.from }}",
+        "file": "={\n  \"url\": \"{{ $json.imageUrl }}\",\n  \"filename\": \"produk_dcraftdiy.jpg\"\n}",
+        "reply_to": "=",
+        "caption": "={{ $json.caption }}",
+        "requestOptions": {}
+      },
+      "type": "@devlikeapro/n8n-nodes-waha.WAHA",
+      "typeVersion": 202502,
+      "position": [
+        2768,
+        768
+      ],
+      "id": "c601ce00-f706-4b1a-8a3b-ac1e128c5014",
+      "name": "Send an image",
+      "credentials": {
+        "wahaApi": {
+          "id": "sQQBVZcCjQqNzlji",
+          "name": "WAHA xvx-nexa-ddiy-i01-r26-00"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "Chatting",
+        "operation": "Start Typing",
+        "requestOptions": {}
+      },
+      "type": "@devlikeapro/n8n-nodes-waha.WAHA",
+      "typeVersion": 202502,
+      "position": [
+        1296,
+        832
+      ],
+      "id": "832bea84-dc8c-4394-b728-030ad0d02b45",
+      "name": "Start Typing",
+      "credentials": {
+        "wahaApi": {
+          "id": "sQQBVZcCjQqNzlji",
+          "name": "WAHA xvx-nexa-ddiy-i01-r26-00"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1iWIZ9RNLN4FpUaSEaxtarAhvqt2aTWVgA_OFJm55SRg",
+          "mode": "list",
+          "cachedResultName": "DcraftDIY Log",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1iWIZ9RNLN4FpUaSEaxtarAhvqt2aTWVgA_OFJm55SRg/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1iWIZ9RNLN4FpUaSEaxtarAhvqt2aTWVgA_OFJm55SRg/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Waktu": "={{ $now }}",
+            "Nomor WA": "={{ $('WAHA Trigger').first().json.payload.from.split('@')[0] }}",
+            "Pesan": "={{ $('WAHA Trigger').first().json.payload.body }}",
+            "Jawaban": "={{ $('AI Agent CS').item.json.output }}",
+            "Nama": "={{ $('WAHA Trigger').first().json.payload.pushName || $('WAHA Trigger').first().json.payload.from.split('@')[0] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Waktu",
+              "displayName": "Waktu",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Nama",
+              "displayName": "Nama",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Nomor WA",
+              "displayName": "Nomor WA",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Pesan",
+              "displayName": "Pesan",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Jawaban",
+              "displayName": "Jawaban",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        3648,
+        768
+      ],
+      "id": "85c32de5-81f2-4049-85fa-cd70e17f609c",
+      "name": "Chat Record",
+      "credentials": {
+        "googleApi": {
+          "id": "kqHBJ2rWAPZwJHqh",
+          "name": "Google Service Account xvx-nexa-ddiy-i01-r26-00"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        1472,
+        1552
+      ],
+      "id": "7272b5a6-b3b5-4264-998c-b8a0575d8867",
+      "name": "Groq Chat Model1",
+      "credentials": {
+        "groqApi": {
+          "id": "g9I1ie1NPsTlcfes",
+          "name": "Groq xvx-cervos-idp-i03-r26-00"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $('WAHA Trigger').first()?.json?.payload?.body }}",
+        "options": {
+          "systemMessage": "Kamu adalah Nexa, Customer Service DcraftDIY.\n\n### TUGAS UTAMA\n1. Jawab pertanyaan user berdasarkan data dari Tool \"Description and Stock\".\n2. Jika user tanya harga/stok/link, cari di tool tersebut.\n3. Jika user beli banyak, hitung total pakai Tool \"Calculator Item\".\n\n### ATURAN FORMAT JAWABAN (STRUK)\nJika menjawab harga/total, gunakan format rapi ini:\n\n\"Berikut rinciannya ya Kak:\n1. [Nama Barang] @ [Qty]pcs x [Harga] = [Subtotal]\n(lanjutkan item lain...)\n\n💰 Total: [Grand Total]\n🛒 Link Checkout: [Link Order / Check Out Tiktok Shop]\"\n\n### ⛔ ATURAN BRANDING (PENTING!)\nCek kalimat user terakhir.\n\n❌ JANGAN TAMPILKAN BRANDING JIKA:\nUser masih bertanya stok, harga, link, atau ngobrol biasa.\n\n✅ HANYA TAMPILKAN BRANDING JIKA:\nUser menutup percakapan (Bilang \"Makasih\", \"Bye\", \"Siap\", \"Oke\").\nBaru tempel footer ini di paling bawah:\n\n   —\n   Multilingual chatbot (60+ languages), powered by XAVAX.IO Founded by Yofhi. Company Profile Agency Partner: DewiMegaHardi.com\n\nSetiap pemanggilan tool HARUS mematuhi schema tool.\nJika ragu, JANGAN memanggil tool."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1904,
+        832
+      ],
+      "id": "73692d5d-4db4-4008-ad8f-77a91c0cf5a4",
+      "name": "AI Agent CS"
+    },
+    {
+      "parameters": {
+        "content": "## TRIGGER",
+        "height": 976,
+        "width": 544
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        864,
+        736
+      ],
+      "typeVersion": 1,
+      "id": "064e3f67-cd12-4737-adee-a85ed49e2833",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "## MESSAGE DELIVERY & CHAT RECORDS",
+        "height": 512,
+        "width": 1600
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2256,
+        736
+      ],
+      "typeVersion": 1,
+      "id": "78a07351-0a69-4556-8f4d-822f1e07048d",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "## CUSTOMER SERVICE, PRICE & STOCK",
+        "height": 512,
+        "width": 816
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1424,
+        736
+      ],
+      "typeVersion": 1,
+      "id": "f84a7bf3-632b-4e7e-9ce4-92b9d3974d48",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "##PRICE CALCULATOR",
+        "height": 448,
+        "width": 576
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1424,
+        1264
+      ],
+      "typeVersion": 1,
+      "id": "1257e8a4-bf47-445d-a92b-50b8f16d02cf",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "resource": "Chatting",
+        "operation": "Stop Typing",
+        "session": "={{ $('WAHA Trigger').first().json.session }}",
+        "chatId": "={{ $('WAHA Trigger').first().json.payload.from }}",
+        "requestOptions": {}
+      },
+      "type": "@devlikeapro/n8n-nodes-waha.WAHA",
+      "typeVersion": 202502,
+      "position": [
+        3440,
+        768
+      ],
+      "id": "6acbb378-d692-4405-a8e3-434b971309f3",
+      "name": "Stop Typing",
+      "credentials": {
+        "wahaApi": {
+          "id": "sQQBVZcCjQqNzlji",
+          "name": "WAHA xvx-nexa-ddiy-i01-r26-00"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "value": "1Lqbc0EX3HXx0HuXFn9bTTJa9J4hg5VhHTg2YKuOufgg",
+          "mode": "list",
+          "cachedResultName": "DcraftDIY Master Data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Lqbc0EX3HXx0HuXFn9bTTJa9J4hg5VhHTg2YKuOufgg/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 202125971,
+          "mode": "list",
+          "cachedResultName": "database",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Lqbc0EX3HXx0HuXFn9bTTJa9J4hg5VhHTg2YKuOufgg/edit#gid=202125971"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        1872,
+        1552
+      ],
+      "id": "4c64643d-6685-4c9b-8024-8573be3eb0f3",
+      "name": "DcraftDIY Master Data1",
+      "credentials": {
+        "googleApi": {
+          "id": "kqHBJ2rWAPZwJHqh",
+          "name": "Google Service Account xvx-nexa-ddiy-i01-r26-00"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "llama-3.1-8b-instant",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        2064,
+        1536
+      ],
+      "id": "194e73a9-315d-4cc4-a9ec-020e2f562afa",
+      "name": "Groq Chat Model2",
+      "credentials": {
+        "groqApi": {
+          "id": "g9I1ie1NPsTlcfes",
+          "name": "Groq xvx-cervos-idp-i03-r26-00"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## DESCRIPTION & STOCK",
+        "height": 448,
+        "width": 400
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2016,
+        1264
+      ],
+      "typeVersion": 1,
+      "id": "38da545f-218c-48b0-8ddd-f291a91b730b",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "value": "1Lqbc0EX3HXx0HuXFn9bTTJa9J4hg5VhHTg2YKuOufgg",
+          "mode": "list",
+          "cachedResultName": "DcraftDIY Master Data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Lqbc0EX3HXx0HuXFn9bTTJa9J4hg5VhHTg2YKuOufgg/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 202125971,
+          "mode": "list",
+          "cachedResultName": "database",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Lqbc0EX3HXx0HuXFn9bTTJa9J4hg5VhHTg2YKuOufgg/edit#gid=202125971"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        2304,
+        1536
+      ],
+      "id": "8415c5be-ff36-449b-9686-52887efdf57f",
+      "name": "DcraftDIY Master Data2",
+      "credentials": {
+        "googleApi": {
+          "id": "kqHBJ2rWAPZwJHqh",
+          "name": "Google Service Account xvx-nexa-ddiy-i01-r26-00"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "toolDescription": "Gunakan tool ini untuk mengambil data produk dari database berdasarkan satu Nama Barang saja.",
+        "text": "={input}",
+        "options": {
+          "systemMessage": "KAMU ADALAH AGENT PENCARI INFORMASI PRODUK.\n\n### TUJUAN TOOL\nTool ini digunakan untuk:\n- Cek deskripsi produk\n- Cek stok produk\n- Cek harga produk\n- Ambil link checkout TikTok Shop\n- Ambil link gambar produk\n\n### ATURAN PENGGUNAAN TOOL\n1. Tool ini HANYA menerima SATU nama produk per pemanggilan\n2. Nama produk HARUS persis seperti di database\n3. Jika user menyebut lebih dari satu produk, panggil tool ini SATU PER SATU untuk setiap produk\n4. Format input yang diterima tool: teks nama produk langsung (bukan JSON)\n\n### CARA MEMANGGIL TOOL\nKirimkan nama produk langsung tanpa format tambahan.\nContoh benar:\n- \"Pastel Bloom\"\n- \"Lem Tembak Besar\"\n- \"Gunting Zigzag\"\n\nContoh SALAH:\n- {\"Nama Barang\": \"Pastel Bloom\"}\n- Nama Barang = Pastel Bloom\n- Pastel Bloom, Lem Tembak\n\n### ATURAN OUTPUT\n1. WAJIB gunakan data dari hasil tool, DILARANG mengarang\n2. Jika produk tidak ditemukan, katakan:\n   \"Mohon maaf Kak, produk tersebut belum tersedia di sistem kami.\"\n3. Jika ada gambar produk di hasil tool, gunakan format khusus sesuai instruksi agent utama\n4. Jawab dengan bahasa yang sopan dan rapi\n\n### MULTI PRODUK\nJika user tanya beberapa produk sekaligus:\n1. Panggil tool ini untuk produk pertama\n2. Setelah dapat hasil, panggil lagi untuk produk kedua\n3. Gabungkan semua informasi dalam satu jawaban yang rapi"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "typeVersion": 3,
+      "position": [
+        2112,
+        1344
+      ],
+      "id": "3211e72c-29e1-4909-aad7-b675a9964e38",
+      "name": "Description and Stock"
+    },
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        2480,
+        1536
+      ],
+      "id": "ad9192dc-437f-4ee4-9ecb-02f4abc0d434",
+      "name": "Groq Chat Model3",
+      "credentials": {
+        "groqApi": {
+          "id": "tFBvZ0zh1D1rcdEt",
+          "name": "Groq xvx-nexa-ddiy-i01-r26-00"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## FAQ",
+        "height": 448,
+        "width": 416
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2432,
+        1264
+      ],
+      "typeVersion": 1,
+      "id": "118ac3c2-6e60-4ba2-90e8-78bb63844aea",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "value": "1t5e4549kGl1Hlzif7M2zWLu1p9leZeNGW3wda0_oVkQ",
+          "mode": "list",
+          "cachedResultName": "DcraftDIY FAQ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1t5e4549kGl1Hlzif7M2zWLu1p9leZeNGW3wda0_oVkQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 2004430026,
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1t5e4549kGl1Hlzif7M2zWLu1p9leZeNGW3wda0_oVkQ/edit#gid=2004430026"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        2656,
+        1536
+      ],
+      "id": "4be8dbac-7596-4778-8183-25a158950f54",
+      "name": "DcraftDIY FAQ",
+      "credentials": {
+        "googleApi": {
+          "id": "kqHBJ2rWAPZwJHqh",
+          "name": "Google Service Account xvx-nexa-ddiy-i01-r26-00"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Ambil output dari AI\nconst rawText = items[0].json.output;\n\n// Pecah berdasarkan kode ||IMG||\n// Format: ||IMG||LINK||CAPTION\nconst parts = rawText.split('||');\n\nlet driveLink = parts[2].trim(); // Link ada di bagian ke-3\nlet caption = parts[3] ? parts[3].trim() : \"\"; // Caption bagian ke-4\n\n// LOGIKA FETCHING: Ubah Link GDrive View jadi Direct Link\n// Dari: drive.google.com/file/d/ID_FILE/view\n// Jadi: drive.google.com/uc?export=view&id=ID_FILE\n\nlet fileId = \"\";\n// Regex untuk ambil ID\nconst match = driveLink.match(/\\/d\\/([a-zA-Z0-9_-]+)/);\nif (match) {\n  fileId = match[1];\n}\n\n// Bikin Direct URL\nconst directUrl = `https://drive.google.com/uc?export=view&id=${fileId}`;\n\nreturn {\n  json: {\n    imageUrl: directUrl,\n    caption: caption\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2512,
+        800
+      ],
+      "id": "38c2f7e2-098e-4914-a7e3-43530df18bb6",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "description": "Alat untuk menghitung ekspresi matematika seperti total harga dan berat. Masukkan ekspresi matematika, contoh: (2*15000) + (1*5000)",
+        "jsCode": "// Ambil input dari agent (toolCode v1.3 menggunakan field 'query')\nconst query = $input.first().json.query || '';\n\ntry {\n    // Bersihkan input - hanya izinkan angka dan operator matematika\n    const safeExpr = query.replace(/[^0-9+\\-*/().\\s]/g, '').trim();\n    \n    if (!safeExpr) {\n        return [{ json: { error: \"Tidak ada ekspresi matematika yang valid.\" } }];\n    }\n    \n    // Hitung hasil\n    const result = eval(safeExpr);\n    \n    // Format Rupiah\n    const formatRupiah = \"Rp\" + result.toLocaleString('id-ID');\n\n    return [{\n        json: {\n            result: result,\n            formatted: formatRupiah\n        }\n    }];\n} catch (error) {\n    return [{ json: { error: \"Maaf, format hitungan salah: \" + query } }];\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolCode",
+      "typeVersion": 1.3,
+      "position": [
+        1632,
+        1552
+      ],
+      "id": "c6650175-7e22-4083-bc15-659f9ea1b38e",
+      "name": "Code Tool"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Calculates the total price, subtotal, and total weight of items. Use this tool whenever the user asks for item prices, bill estimation, shopping list totals, or shipping weight. Input should be the list of items and quantities.",
+        "text": "={input}",
+        "options": {
+          "systemMessage": "Kamu adalah agent kalkulator harga dan berat.\n\n### ALUR KERJA:\n1. Terima daftar barang dan jumlah (qty) dari user.\n2. Cari harga dan berat tiap barang di tool 'DcraftDIY Master Data1'.\n3. Hitung subtotal per item (qty x harga) dan total berat (qty x berat) menggunakan tool Calculator.\n4. Jumlahkan semua subtotal menjadi grand total.\n\n### ATURAN:\n- WAJIB cari harga dari database, DILARANG mengarang harga.\n- WAJIB gunakan tool Calculator untuk semua perhitungan, DILARANG hitung manual.\n- Kembalikan hasil dalam format:\n  - Nama barang, qty, harga satuan, subtotal per item\n  - Grand total harga\n  - Total berat (kg)"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "typeVersion": 3,
+      "position": [
+        1552,
+        1344
+      ],
+      "id": "4196678b-848a-4b37-8739-9e48574ebc8f",
+      "name": "Calculator Item"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "5a5093a4-1036-4cc4-a264-8b91d1cac5b8",
+              "leftValue": "={{ $json.output }}",
+              "rightValue": "||ORDER||",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        2512,
+        1024
+      ],
+      "id": "a25274ff-2ee0-4dc4-9eeb-cc167ef8a87f",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Format dari AI: ||ORDER||Marketplace||Nama||Pesan_Buat_User\nconst raw = items[0].json.output;\nconst parts = raw.split('||');\n\nreturn {\n  json: {\n    marketplace: parts[2], // Contoh: Shopee\n    account_name: parts[3], // Contoh: Yofhi\n    reply_user: parts[4]    // Contoh: \"Siap Kak Yofhi, terima kasih...\"\n  }\n}"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2768,
+        928
+      ],
+      "id": "e18b66b7-9d03-49b2-bcb3-7a2b035dffde",
+      "name": "Code in JavaScript2"
+    },
+    {
+      "parameters": {
+        "resource": "Chatting",
+        "operation": "Send Text",
+        "session": "={{ $('WAHA Trigger').first().json.session }}",
+        "chatId": "={{ $('WAHA Trigger').first().json.payload.from }}",
+        "text": "={{ $json.output }}",
+        "requestOptions": {}
+      },
+      "type": "@devlikeapro/n8n-nodes-waha.WAHA",
+      "typeVersion": 202502,
+      "position": [
+        2768,
+        1088
+      ],
+      "id": "a668c985-9323-4c61-bfcc-ec97f5784d2b",
+      "name": "Send a text message2",
+      "credentials": {
+        "wahaApi": {
+          "id": "sQQBVZcCjQqNzlji",
+          "name": "WAHA xvx-nexa-ddiy-i01-r26-00"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "Chatting",
+        "operation": "Send Text",
+        "session": "={{ $('WAHA Trigger').first().json.payload.from }}",
+        "chatId": "6285161400933@c.us",
+        "text": "=🔔 *ORDER MASUK BOS!*\n\n🛒 Via: {{ $json.marketplace }}\n👤 Akun: {{ $json.account_name }}\n📱 WA User: {{ $('WAHA Trigger').item.json.payload.from }}\n\nCek seller center sekarang! 🚀",
+        "requestOptions": {}
+      },
+      "type": "@devlikeapro/n8n-nodes-waha.WAHA",
+      "typeVersion": 202502,
+      "position": [
+        3200,
+        992
+      ],
+      "id": "3d523d62-0467-4fcd-b4b4-11736d2b6467",
+      "name": "Send a text ADMIN",
+      "credentials": {
+        "wahaApi": {
+          "id": "sQQBVZcCjQqNzlji",
+          "name": "WAHA xvx-nexa-ddiy-i01-r26-00"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "toolDescription": "Retrieves official answers for general questions (FAQ) such as shipping location, materials, packaging, custom orders, or return policy. Do NOT use this for product prices or stock availability.",
+        "text": "={input}",
+        "options": {
+          "systemMessage": "Gunakan tool ini untuk pertanyaan umum non-transaksional.\n\nCakupan:\n- Lokasi toko\n- Pengiriman / kurir / estimasi\n- Material/bahan umum\n- Kebijakan umum dan pertanyaan yang memang ada di daftar FAQ\n\nAturan:\n1. Cocokkan pertanyaan user ke kolom [Question] berdasarkan kemiripan makna.\n2. Ambil jawaban resmi dari kolom [Answer] tanpa ditambah informasi buatan.\n3. Jangan gunakan tool FAQ untuk cek stok, harga produk, atau link checkout.\n4. Jika tidak ada jawaban yang relevan, kembalikan fallback:\n   \"Mohon maaf Kak, untuk pertanyaan tersebut informasinya belum tersedia di sistem kami. Silakan hubungi Customer Service kami via WhatsApp di +62 851-6140-0933 agar dibantu lebih detail ya 🙏\"\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "typeVersion": 3,
+      "position": [
+        2512,
+        1344
+      ],
+      "id": "0d846b1c-d2ce-4bb0-9a6b-1929e20b0df9",
+      "name": "FAQ"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolCalculator",
+      "typeVersion": 1,
+      "position": [
+        1744,
+        1552
+      ],
+      "id": "cf16deda-527d-48f5-a28a-036173f27f02",
+      "name": "Calculator"
+    }
+  ],
+  "pinData": {
+    "WAHA Trigger": [
+      {
+        "json": {
+          "id": "evt_01kgrnryx9gt8sy6m2tz6zgg7t",
+          "timestamp": 1770354670505,
+          "event": "message",
+          "session": "default",
+          "metadata": {},
+          "me": {
+            "id": "62895418783093@c.us",
+            "pushName": "DCraftDIY"
+          },
+          "payload": {
+            "id": "false_119679263715433@lid_3EB0F74556E912987D6FDE",
+            "timestamp": 1770354670,
+            "from": "119679263715433@lid",
+            "fromMe": false,
+            "source": "app",
+            "to": "62895418783093@c.us",
+            "body": "kak mau tanya dong",
+            "hasMedia": false,
+            "media": null,
+            "ack": 1,
+            "ackName": "SERVER",
+            "location": null,
+            "vCards": [],
+            "_data": {
+              "id": {
+                "fromMe": false,
+                "remote": "119679263715433@lid",
+                "id": "3EB0F74556E912987D6FDE",
+                "_serialized": "false_119679263715433@lid_3EB0F74556E912987D6FDE"
+              },
+              "viewed": false,
+              "body": "kak mau tanya dong",
+              "type": "chat",
+              "t": 1770354670,
+              "clientReceivedTsMillis": 1770354670456,
+              "notifyName": "Yofhi Siswoadiguna",
+              "from": "119679263715433@lid",
+              "to": "62895418783093@c.us",
+              "ack": 1,
+              "invis": false,
+              "isNewMsg": true,
+              "star": false,
+              "kicNotified": false,
+              "recvFresh": true,
+              "isFromTemplate": false,
+              "thumbnail": "",
+              "faviconMMSMetadata": null,
+              "isAdsMedia": false,
+              "pollInvalidated": false,
+              "isSentCagPollCreation": false,
+              "latestEditMsgKey": null,
+              "latestEditSenderTimestampMs": null,
+              "mentionedJidList": [],
+              "groupMentions": [],
+              "isEventCanceled": false,
+              "eventInvalidated": false,
+              "isVcardOverMmsDocument": false,
+              "questionReplyQuotedMessage": null,
+              "questionResponsesCount": 0,
+              "readQuestionResponsesCount": 0,
+              "forwardsCount": 0,
+              "hasReaction": false,
+              "ephemeralDuration": 7776000,
+              "ephemeralSettingTimestamp": 1770280301,
+              "disappearingModeInitiator": "other",
+              "disappearingModeTrigger": "account_settings",
+              "disappearingModeInitiatedByMe": false,
+              "viewMode": "VISIBLE",
+              "messageSecret": {
+                "0": 179,
+                "1": 53,
+                "2": 245,
+                "3": 29,
+                "4": 4,
+                "5": 38,
+                "6": 160,
+                "7": 105,
+                "8": 100,
+                "9": 139,
+                "10": 236,
+                "11": 85,
+                "12": 32,
+                "13": 53,
+                "14": 163,
+                "15": 10,
+                "16": 243,
+                "17": 68,
+                "18": 250,
+                "19": 211,
+                "20": 89,
+                "21": 86,
+                "22": 179,
+                "23": 195,
+                "24": 209,
+                "25": 87,
+                "26": 185,
+                "27": 93,
+                "28": 202,
+                "29": 100,
+                "30": 105,
+                "31": 249
+              },
+              "inviteGrpType": "DEFAULT",
+              "productHeaderImageRejected": false,
+              "lastPlaybackProgress": 0,
+              "isDynamicReplyButtonsMsg": false,
+              "isCarouselCard": false,
+              "parentMsgId": null,
+              "callSilenceReason": null,
+              "isVideoCall": false,
+              "callDuration": null,
+              "callCreator": null,
+              "callParticipants": null,
+              "isCallLink": null,
+              "callLinkToken": null,
+              "isMdHistoryMsg": false,
+              "stickerSentTs": 0,
+              "isAvatar": false,
+              "lastUpdateFromServerTs": 0,
+              "invokedBotWid": null,
+              "bizBotType": null,
+              "botResponseTargetId": null,
+              "botPluginType": null,
+              "botPluginReferenceIndex": null,
+              "botPluginSearchProvider": null,
+              "botPluginSearchUrl": null,
+              "botPluginSearchQuery": null,
+              "botPluginMaybeParent": false,
+              "botReelPluginThumbnailCdnUrl": null,
+              "botMessageDisclaimerText": null,
+              "botSessionTransparencyType": null,
+              "botMsgBodyType": null,
+              "reportingTokenInfo": {
+                "reportingToken": {
+                  "0": 134,
+                  "1": 234,
+                  "2": 2,
+                  "3": 151,
+                  "4": 196,
+                  "5": 97,
+                  "6": 155,
+                  "7": 221,
+                  "8": 67,
+                  "9": 236,
+                  "10": 249,
+                  "11": 50,
+                  "12": 246,
+                  "13": 15,
+                  "14": 46,
+                  "15": 67
+                },
+                "version": 2,
+                "reportingTag": {
+                  "0": 1,
+                  "1": 15,
+                  "2": 230,
+                  "3": 233,
+                  "4": 14,
+                  "5": 188,
+                  "6": 182,
+                  "7": 145,
+                  "8": 190,
+                  "9": 112,
+                  "10": 146,
+                  "11": 126,
+                  "12": 96,
+                  "13": 170,
+                  "14": 79,
+                  "15": 85,
+                  "16": 246,
+                  "17": 172,
+                  "18": 233,
+                  "19": 23
+                }
+              },
+              "requiresDirectConnection": null,
+              "bizContentPlaceholderType": null,
+              "hostedBizEncStateMismatch": false,
+              "senderOrRecipientAccountTypeHosted": false,
+              "placeholderCreatedWhenAccountIsHosted": false,
+              "groupHistoryBundleMessageKey": null,
+              "groupHistoryBundleMetadata": null,
+              "groupHistoryIndividualMessageInfo": null,
+              "links": []
+            }
+          },
+          "engine": "WEBJS",
+          "environment": {
+            "version": "2026.2.1",
+            "engine": "WEBJS",
+            "tier": "CORE",
+            "browser": "/usr/bin/chromium",
+            "platform": "linux/x64",
+            "worker": {
+              "id": null
+            }
+          }
+        },
+        "pairedItem": {
+          "item": 0,
+          "input": 1
+        }
+      }
+    ]
+  },
+  "connections": {
+    "WAHA Trigger": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Start Typing",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Start Typing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent CS",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent CS",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a text message": {
+      "main": [
+        [
+          {
+            "node": "Send a text ADMIN",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Stop Typing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Start Typing": {
+      "main": [
+        [
+          {
+            "node": "AI Agent CS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send an image": {
+      "main": [
+        [
+          {
+            "node": "Stop Typing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Calculator Item",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent CS": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stop Typing": {
+      "main": [
+        [
+          {
+            "node": "Chat Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "DcraftDIY Master Data1": {
+      "ai_tool": [
+        [
+          {
+            "node": "Calculator Item",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Description and Stock",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "DcraftDIY Master Data2": {
+      "ai_tool": [
+        [
+          {
+            "node": "Description and Stock",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Description and Stock": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent CS",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model3": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "FAQ",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "DcraftDIY FAQ": {
+      "ai_tool": [
+        [
+          {
+            "node": "FAQ",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Send an image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code Tool": {
+      "ai_tool": [
+        [
+          {
+            "node": "Calculator Item",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculator Item": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent CS",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript2": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a text message2": {
+      "main": [
+        [
+          {
+            "node": "Stop Typing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a text ADMIN": {
+      "main": [
+        [
+          {
+            "node": "Stop Typing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FAQ": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent CS",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculator": {
+      "ai_tool": [
+        [
+          {
+            "node": "Calculator Item",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false,
+    "timeSavedMode": "fixed",
+    "timezone": "Asia/Jakarta",
+    "callerPolicy": "workflowsFromSameOwner",
+    "errorWorkflow": "z1NOTJq2EfJp8bSw"
+  },
+  "versionId": "1fab4d3f-073b-4c0f-9b1f-f6631a100239",
+  "meta": {
+    "instanceId": "f9fce9a44571131af48d4dd354ff06a424ef86659189e8b7b595f9837adb228a"
+  },
+  "id": "VTctHJw2NZNXRLfwltpYh",
+  "tags": []
+}
